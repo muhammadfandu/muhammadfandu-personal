@@ -127,7 +127,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <ArtworkFallback title={project.title} accent={project.visualAccent} />

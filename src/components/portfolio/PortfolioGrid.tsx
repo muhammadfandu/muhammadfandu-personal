@@ -45,34 +45,40 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
     <div>
       {showFilters && (
         <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-hairline">
-          <div
-            role="tablist"
-            aria-label="Filter portfolio projects by category"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-apple bg-surface border border-hairline"
-          >
-            {portfolioCategories.map((category) => {
-              const active = selectedCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`px-3.5 py-2 rounded-apple-sm text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-apple ${
-                    active
-                      ? 'bg-surface-elevated text-ink shadow-sm'
-                      : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {category.name}{' '}
-                  <span className="font-mono tabular-nums text-[11px] opacity-70">
-                    ({category.count})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          {portfolioCategories.length > 2 ? (
+            <div
+              role="tablist"
+              aria-label="Filter portfolio projects by category"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-apple bg-surface border border-hairline"
+            >
+              {portfolioCategories.map((category) => {
+                const active = selectedCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(category.id)}
+                    className={`px-3.5 py-2 rounded-apple-sm text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-apple ${
+                      active
+                        ? 'bg-surface-elevated text-ink shadow-sm'
+                        : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {category.name}{' '}
+                    <span className="font-mono tabular-nums text-[11px] opacity-70">
+                      ({category.count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-xs font-medium text-primary tracking-wide">
+              Live Web Applications
+            </p>
+          )}
 
           <p className="text-xs text-ink-muted font-mono tabular-nums">
             Showing {filteredProjects.length} of {projects.length} works
@@ -92,7 +98,7 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
           </button>
         </div>
       ) : (
-        <AppleGrid columns={3} gap="lg">
+        <AppleGrid columns={filteredProjects.length <= 2 ? 2 : 3} gap="lg">
           {filteredProjects.map((project) => {
             const year = project.date ? project.date.slice(0, 4) : '';
             const metaParts = [year, project.client].filter(Boolean).join(' · ');
@@ -168,7 +174,7 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
                   src={previewProject.image}
                   alt={previewProject.title}
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 768px"
                 />
               ) : (

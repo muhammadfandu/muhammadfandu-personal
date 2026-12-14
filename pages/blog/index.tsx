@@ -19,7 +19,7 @@ export default function BlogIndex() {
         <title>Blog • Muhammad Fandu</title>
         <meta
           name="description"
-          content="Essays and field notes on frontend engineering, design systems, TypeScript, and consulting by Muhammad Fandu."
+          content="Essays and personal reflections by Muhammad Fandu on craft, mindset, and personal growth."
         />
       </Head>
 
@@ -34,10 +34,10 @@ export default function BlogIndex() {
                 Journal & Field Notes
               </p>
               <AppleTypography variant="h1" className="mb-5">
-                Writing on Craft & Code
+                Writing & Reflections
               </AppleTypography>
               <AppleTypography variant="lg" color="neutral">
-                Practical essays on React architecture, TypeScript patterns, tokenized design systems, and navigating a career in software engineering.
+                Essays and personal reflections on mindset, personal growth, and thoughtful craft.
               </AppleTypography>
             </div>
           </div>

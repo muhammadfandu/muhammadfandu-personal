@@ -19,24 +19,112 @@ interface BlogDetailProps {
   post: BlogPost;
 }
 
-const formatContentIntoParagraphs = (content: string): JSX.Element[] => {
-  const sentences = content.split(/\.(?=\s+[A-Z]|$)/).filter((s) => s.trim());
-  const paragraphs: JSX.Element[] = [];
-
-  const PARAGRAPH_SIZE = 3;
-  for (let i = 0; i < sentences.length; i += PARAGRAPH_SIZE) {
-    const paraSentences = sentences.slice(i, i + PARAGRAPH_SIZE);
-    if (paraSentences.length > 0) {
-      const paragraphText = paraSentences.map((s) => s.trim()).join('. ') + '.';
-      paragraphs.push(
-        <p key={i} className="text-base md:text-[17px] leading-[1.75] mb-6 text-ink-secondary">
-          {paragraphText}
-        </p>
+const renderInlineBold = (text: string): React.ReactNode[] => {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-semibold text-ink">
+          {part.slice(2, -2)}
+        </strong>
       );
     }
-  }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+};
 
-  return paragraphs;
+const formatContentIntoBlocks = (content: string): JSX.Element[] => {
+  const blocks = content
+    .split(/\n\n+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  return blocks.map((block, index) => {
+    if (block.startsWith('## ')) {
+      return (
+        <h2
+          key={index}
+          className="text-2xl md:text-[26px] font-bold tracking-tight text-ink mt-10 mb-4 first:mt-0"
+        >
+          {block.replace(/^##\s+/, '')}
+        </h2>
+      );
+    }
+
+    if (block.startsWith('### ')) {
+      return (
+        <h3
+          key={index}
+          className="text-lg md:text-xl font-semibold tracking-tight text-ink mt-8 mb-3"
+        >
+          {block.replace(/^###\s+/, '')}
+        </h3>
+      );
+    }
+
+    if (block.startsWith('> ')) {
+      return (
+        <blockquote
+          key={index}
+          className="my-8 pl-5 border-l-2 border-primary font-serif italic text-lg md:text-xl leading-relaxed text-ink"
+        >
+          {renderInlineBold(block.replace(/^>\s+/, ''))}
+        </blockquote>
+      );
+    }
+
+    if (block.startsWith('![') && block.includes('](') && block.endsWith(')')) {
+      const match = block.match(/^!\[([^\]]*)\]\(([^|)]+)(?:\|([^)]+))?\)$/);
+      if (match) {
+        const [, alt, src, caption] = match;
+        return (
+          <figure key={index} className="my-8">
+            <div className="relative aspect-[16/9] rounded-apple-lg overflow-hidden border border-hairline bg-surface">
+              <Image
+                src={src}
+                alt={alt || caption || 'Article illustration'}
+                fill
+                sizes="(max-width: 768px) 100vw, 720px"
+                className="object-contain bg-surface"
+                unoptimized={src.endsWith('.gif')}
+              />
+            </div>
+            {caption && (
+              <figcaption className="mt-2.5 text-center text-xs text-ink-muted">
+                {caption}
+              </figcaption>
+            )}
+          </figure>
+        );
+      }
+    }
+
+    if (block.startsWith('- ')) {
+      const items = block
+        .split('\n')
+        .map((line) => line.replace(/^-\s+/, '').trim())
+        .filter(Boolean);
+      return (
+        <ul key={index} className="my-5 space-y-2.5 pl-1">
+          {items.map((item, itemIdx) => (
+            <li
+              key={itemIdx}
+              className="flex items-start gap-3 text-base md:text-[17px] leading-[1.7] text-ink-secondary"
+            >
+              <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+              <span>{renderInlineBold(item)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    return (
+      <p key={index} className="text-base md:text-[17px] leading-[1.8] mb-6 text-ink-secondary">
+        {renderInlineBold(block)}
+      </p>
+    );
+  });
 };
 
 const getRelatedPosts = (currentPost: BlogPost): BlogPost[] => {
@@ -67,7 +155,7 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
     day: 'numeric',
   });
 
-  const contentParagraphs = formatContentIntoParagraphs(post.content);
+  const contentBlocks = formatContentIntoBlocks(post.content);
   const relatedPosts = getRelatedPosts(post);
 
   return (
@@ -103,6 +191,21 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
                   ·
                 </span>
                 <span className="font-mono tabular-nums text-ink-muted">{post.readTime}</span>
+                {post.sourceUrl && (
+                  <>
+                    <span aria-hidden="true" className="text-hairline">
+                      ·
+                    </span>
+                    <a
+                      href={post.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink-muted hover:text-primary transition-colors"
+                    >
+                      Medium ↗
+                    </a>
+                  </>
+                )}
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-ink text-balance mb-5">
@@ -115,20 +218,39 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
             </div>
 
             <div className="max-w-4xl mx-auto mt-10">
-              <div className="relative aspect-[16/9] rounded-apple-xl overflow-hidden border border-hairline bg-surface-elevated shadow-apple-lg">
-                {post.featuredImage ? (
-                  <Image
-                    src={post.featuredImage}
-                    alt={post.title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 896px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <ArtworkFallback title={post.title} accent={post.visualAccent} />
+              <figure>
+                <div className="relative aspect-[16/9] rounded-apple-xl overflow-hidden border border-hairline bg-surface-elevated shadow-apple-lg">
+                  {post.featuredImage ? (
+                    <Image
+                      src={post.featuredImage}
+                      alt={post.title}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 896px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <ArtworkFallback title={post.title} accent={post.visualAccent} />
+                  )}
+                </div>
+                {post.photoCredit && (
+                  <figcaption className="mt-3 text-right text-xs text-ink-muted">
+                    Photo by{' '}
+                    {post.photoCreditUrl ? (
+                      <a
+                        href={post.photoCreditUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-hairline hover:text-ink transition-colors"
+                      >
+                        {post.photoCredit}
+                      </a>
+                    ) : (
+                      post.photoCredit
+                    )}
+                  </figcaption>
                 )}
-              </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -136,7 +258,7 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
         {/* Article Body */}
         <AppleSection background="primary" padding="md">
           <article className="max-w-[68ch] mx-auto">
-            <div>{contentParagraphs}</div>
+            <div>{contentBlocks}</div>
 
             {/* Unboxed Topics */}
             <div className="mt-12 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
@@ -144,6 +266,16 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
                 <span className="font-semibold text-ink mr-2">Topics:</span>
                 <span>{post.tags.join(' · ')}</span>
               </div>
+              {post.sourceUrl && (
+                <a
+                  href={post.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-primary hover:text-primary-hover transition-colors"
+                >
+                  Originally published on Medium ↗
+                </a>
+              )}
             </div>
 
             {/* Share Actions */}

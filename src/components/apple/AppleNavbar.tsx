@@ -7,7 +7,6 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Blog', href: '/blog' },
-  { name: 'Docs', href: '/Docs' },
 ];
 
 export const AppleNavbar: React.FC = () => {

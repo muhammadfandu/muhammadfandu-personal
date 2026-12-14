@@ -76,7 +76,7 @@ const AppleCard: React.FC<AppleCardProps> = ({
             alt={title}
             fill
             onError={() => setImgError(true)}
-            className="object-cover transition-transform duration-apple-slow ease-apple group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-apple-slow ease-apple group-hover:scale-[1.03]"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (

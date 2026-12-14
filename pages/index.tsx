@@ -86,9 +86,6 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const primaryProject = featuredProjects[0];
-  const secondaryProjects = featuredProjects.slice(1, 3);
-
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Head>
@@ -183,98 +180,80 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Primary 2x2 Bento Feature Card */}
-            {primaryProject && (
-              <Link
-                href={`/portfolio/${primaryProject.id}`}
-                className="lg:col-span-7 group flex flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {featuredProjects.slice(0, 2).map((project) => (
+              <div
+                key={project.id}
+                className="group flex flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
               >
-                <div className="relative aspect-[16/10] lg:aspect-[16/11] overflow-hidden bg-surface">
-                  {primaryProject.image && (
+                <Link
+                  href={`/portfolio/${project.id}`}
+                  className="relative aspect-[16/10] overflow-hidden bg-surface block"
+                >
+                  {project.image && (
                     <Image
-                      src={primaryProject.image}
-                      alt={primaryProject.title}
+                      src={project.image}
+                      alt={project.title}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-apple-slow ease-apple group-hover:scale-[1.02]"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-top transition-transform duration-apple-slow ease-apple group-hover:scale-[1.02]"
                     />
                   )}
-                </div>
-                <div className="p-7 md:p-8 flex flex-col flex-1 justify-between bg-surface-elevated border-t border-hairline">
+                </Link>
+                <div className="p-7 md:p-8 flex flex-col flex-1 justify-between border-t border-hairline">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-ink-muted mb-2.5">
-                      <span className="font-medium text-primary">Featured Case Study</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{primaryProject.client}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">
-                        {primaryProject.date?.slice(0, 4)}
-                      </span>
+                      <span className="font-medium text-primary">Featured Web App</span>
+                      {project.client && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{project.client}</span>
+                        </>
+                      )}
+                      {project.date && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums">
+                            {project.date.slice(0, 4)}
+                          </span>
+                        </>
+                      )}
                     </div>
-                    <h3 className="text-2xl font-semibold text-ink tracking-tight mb-3 group-hover:text-primary transition-colors duration-apple">
-                      {primaryProject.title}
-                    </h3>
-                    <p className="text-sm md:text-base text-ink-muted leading-relaxed">
-                      {primaryProject.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-4">
-                    <span className="text-xs text-ink-muted truncate">
-                      {primaryProject.technologies.slice(0, 4).join(' · ')}
-                    </span>
-                    <span className="text-xs font-semibold text-primary whitespace-nowrap shrink-0">
-                      Read case study →
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            )}
-
-            {/* Companion Bento Stack */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              {secondaryProjects.map((project) => (
-                <Link
-                  key={project.id}
-                  href={`/portfolio/${project.id}`}
-                  className="group flex-1 flex flex-col sm:flex-row lg:flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
-                >
-                  <div className="relative aspect-[16/9] sm:w-48 sm:aspect-auto lg:w-full lg:aspect-[16/8] overflow-hidden bg-surface shrink-0">
-                    {project.image && (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover transition-transform duration-apple-slow ease-apple group-hover:scale-[1.03]"
-                      />
-                    )}
-                  </div>
-                  <div className="p-6 flex flex-col justify-between flex-1">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-ink-muted mb-2">
-                        <span className="font-medium text-primary capitalize">
-                          {project.category === 'web' ? 'Web Engineering' : 'Design System'}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">
-                          {project.date?.slice(0, 4)}
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-semibold text-ink tracking-tight mb-1.5 group-hover:text-primary transition-colors duration-apple">
+                    <Link href={`/portfolio/${project.id}`}>
+                      <h3 className="text-xl md:text-2xl font-semibold text-ink tracking-tight mb-3 group-hover:text-primary transition-colors duration-apple">
                         {project.title}
                       </h3>
-                      <p className="text-sm text-ink-muted leading-relaxed line-clamp-2">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="mt-4 text-xs font-medium text-primary">
-                      View case study →
+                    </Link>
+                    <p className="text-sm md:text-base text-ink-muted leading-relaxed">
+                      {project.description}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                    <span className="text-xs text-ink-muted truncate">
+                      {project.technologies.slice(0, 4).join(' · ')}
+                    </span>
+                    <div className="flex items-center gap-4 shrink-0">
+                      {project.liveUrl && project.liveUrl.startsWith('http') && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-medium text-ink-secondary hover:text-primary transition-colors whitespace-nowrap"
+                        >
+                          Live App ↗
+                        </a>
+                      )}
+                      <Link
+                        href={`/portfolio/${project.id}`}
+                        className="text-xs font-semibold text-primary hover:text-primary-hover whitespace-nowrap"
+                      >
+                        Case Study →
+                      </Link>
                     </div>
                   </div>
-                </Link>
-              ))}
-            </div>
+                </div>
+              </div>
+            ))}
           </div>
         </AppleSection>
 
