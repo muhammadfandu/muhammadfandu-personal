@@ -1,63 +1,86 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useTheme } from "next-themes";
-import { useMounted } from "@/hooks/useMounted";
+import React from 'react';
+import { useTheme } from 'next-themes';
+import { useMounted } from '@/hooks/useMounted';
 
-export const AppleThemeToggle = () => {
+interface AppleThemeToggleProps {
+  variant?: 'icon' | 'segmented';
+}
+
+export const AppleThemeToggle: React.FC<AppleThemeToggleProps> = ({ variant = 'icon' }) => {
   const mounted = useMounted();
-  const { theme, setTheme } = useTheme();
-
-  // Debug: log the theme value
-  console.log('AppleThemeToggle mounted:', mounted, 'theme:', theme);
+  const { resolvedTheme, setTheme } = useTheme();
 
   if (!mounted) {
-    return <div className="w-10 h-6 rounded-full bg-neutral-200 dark:bg-neutral-700" />;
+    return variant === 'segmented' ? (
+      <div className="h-8 w-28 rounded-apple-sm bg-surface border border-hairline" aria-hidden="true" />
+    ) : (
+      <div className="w-9 h-9 rounded-lg bg-surface border border-hairline" aria-hidden="true" />
+    );
   }
 
-  const isDark = theme === "dark";
+  const isDark = resolvedTheme === 'dark';
+
+  if (variant === 'segmented') {
+    return (
+      <div
+        role="group"
+        aria-label="Color theme"
+        className="inline-flex items-center p-0.5 rounded-apple-sm bg-canvas border border-hairline"
+      >
+        <button
+          type="button"
+          onClick={() => setTheme('light')}
+          aria-pressed={!isDark}
+          className={`px-2.5 py-1 rounded-[6px] text-xs font-medium transition-colors duration-apple whitespace-nowrap shrink-0 ${
+            !isDark
+              ? 'bg-surface text-ink shadow-sm'
+              : 'text-ink-muted hover:text-ink'
+          }`}
+        >
+          Light
+        </button>
+        <button
+          type="button"
+          onClick={() => setTheme('dark')}
+          aria-pressed={isDark}
+          className={`px-2.5 py-1 rounded-[6px] text-xs font-medium transition-colors duration-apple whitespace-nowrap shrink-0 ${
+            isDark
+              ? 'bg-surface text-ink shadow-sm'
+              : 'text-ink-muted hover:text-ink'
+          }`}
+        >
+          Dark
+        </button>
+      </div>
+    );
+  }
 
   return (
     <button
-      aria-label="Toggle dark mode"
-      onClick={() => {
-        console.log('Theme toggle clicked, current theme:', theme, 'setting to:', isDark ? 'light' : 'dark');
-        setTheme(isDark ? "light" : "dark");
-      }}
-      className={`
-        relative w-12 h-7 rounded-full transition-all duration-apple
-        ${isDark ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-700'}
-        focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background
-      `}
+      type="button"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-surface border border-transparent hover:border-hairline transition-colors duration-apple shrink-0"
     >
-      <div
-        className={`
-          absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white dark:bg-neutral-100
-          shadow transition-transform duration-apple
-          ${isDark ? 'translate-x-5' : 'translate-x-0'}
-        `}
-      >
-        {/* Sun icon when light mode */}
-        <svg
-          className={`absolute inset-0 m-auto w-3 h-3 text-amber-500 transition-opacity duration-apple ${isDark ? 'opacity-0' : 'opacity-100'}`}
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
+      {isDark ? (
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
           <path
-            fillRule="evenodd"
-            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-            clipRule="evenodd"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M18.72 18.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M18.72 5.28l1.06-1.06M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"
           />
         </svg>
-
-        {/* Moon icon when dark mode */}
-        <svg
-          className={`absolute inset-0 m-auto w-3 h-3 text-blue-300 transition-opacity duration-apple ${isDark ? 'opacity-100' : 'opacity-0'}`}
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
-          <path d="M17.293 13.293a8 8 0 01-11.506-11.506 1 1 0 111.414 1.414 6 6 0 108.486 8.486 1 1 0 011.414 1.414z" />
+      ) : (
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+          />
         </svg>
-      </div>
+      )}
     </button>
   );
 };

@@ -5,12 +5,29 @@
 :root {
   --color-background: #ffffff;
   --color-surface: #f5f5f7;
-  --color-obsidian: #0a0a0c;
+  --color-surface-subtle: #fafafc;
+  --color-surface-elevated: #ffffff;
   --color-foreground: #1d1d1f;
+  --color-ink-secondary: #424245;
   --color-muted: #6e6e73;
+  --color-hairline: #e5e5ea;
   --color-primary: #0d9488;
   --color-primary-dark: #0f766e;
-  --color-primary-glow: #14b8a6;
+  --color-nav-glass: rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --color-background: #0a0a0c;
+  --color-surface: #141418;
+  --color-surface-subtle: #18181d;
+  --color-surface-elevated: #16161b;
+  --color-foreground: #f5f5f7;
+  --color-ink-secondary: #d2d2d7;
+  --color-muted: #98989f;
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-primary: #14b8a6;
+  --color-primary-dark: #2dd4bf;
+  --color-nav-glass: rgba(10, 10, 12, 0.82);
 }
 
 html,
@@ -72,14 +89,14 @@ a {
 
 /* Frosted navigation glass */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--color-nav-glass);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* Subtle text gradient for intentional display accents */
 .text-gradient {
-  background: linear-gradient(135deg, #0d9488, #0f766e);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

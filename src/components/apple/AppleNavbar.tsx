@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import AppleThemeToggle from './AppleThemeToggle';
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -19,7 +20,7 @@ export const AppleNavbar: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-black/[0.06]">
+    <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-hairline">
       <div className="container-apple h-14 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <Link
@@ -44,7 +45,7 @@ export const AppleNavbar: React.FC = () => {
                 {item.name}
                 <span
                   className={`absolute bottom-0 left-0 h-[1.5px] bg-primary transition-all duration-apple ease-apple ${
-                    active ? 'w-full' : 'w-0 group-hover:w-full'
+                    active ? 'w-full' : 'w-0'
                   }`}
                 />
               </Link>
@@ -52,8 +53,10 @@ export const AppleNavbar: React.FC = () => {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action + mobile drawer trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme toggle + primary action + mobile drawer trigger */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <AppleThemeToggle variant="icon" />
+
           <a
             href="mailto:muhammad.p.widodo@gmail.com"
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors duration-apple whitespace-nowrap shrink-0"
@@ -83,7 +86,7 @@ export const AppleNavbar: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-hairline">
+        <div className="md:hidden bg-canvas/95 backdrop-blur-xl border-t border-hairline">
           <nav aria-label="Mobile navigation" className="container-apple py-4 flex flex-col gap-1">
             {navigation.map((item) => {
               const active = isActive(item.href);
@@ -93,7 +96,7 @@ export const AppleNavbar: React.FC = () => {
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
                   className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-apple ${
-                    active ? 'bg-primary-50 text-primary' : 'text-ink-secondary hover:bg-surface hover:text-ink'
+                    active ? 'bg-primary-50 dark:bg-primary-900/30 text-primary' : 'text-ink-secondary hover:bg-surface hover:text-ink'
                   }`}
                 >
                   {item.name}

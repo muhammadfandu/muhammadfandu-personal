@@ -118,11 +118,11 @@ export default function Home() {
           ]}
         >
           <div className="flex flex-wrap items-center gap-3">
-            <AppleButton variant="dark-primary" size="lg" href="/portfolio">
+            <AppleButton variant="primary" size="lg" href="/portfolio">
               View Selected Work
             </AppleButton>
             <AppleButton
-              variant="dark-secondary"
+              variant="secondary"
               size="lg"
               href="mailto:muhammad.p.widodo@gmail.com"
             >
@@ -130,34 +130,34 @@ export default function Home() {
             </AppleButton>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-ink-muted">
             <a
               href="https://www.linkedin.com/in/muhammad-widodo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors duration-apple"
+              className="hover:text-primary transition-colors duration-apple"
             >
               LinkedIn ↗
             </a>
-            <span aria-hidden="true" className="text-neutral-600">
+            <span aria-hidden="true" className="text-hairline">
               ·
             </span>
             <a
               href="https://medium.com/@muhammadfandu"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors duration-apple"
+              className="hover:text-primary transition-colors duration-apple"
             >
               Medium ↗
             </a>
-            <span aria-hidden="true" className="text-neutral-600">
+            <span aria-hidden="true" className="text-hairline">
               ·
             </span>
             <a
               href="https://www.instagram.com/muhammadfandu"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors duration-apple"
+              className="hover:text-primary transition-colors duration-apple"
             >
               Instagram ↗
             </a>
@@ -188,9 +188,9 @@ export default function Home() {
             {primaryProject && (
               <Link
                 href={`/portfolio/${primaryProject.id}`}
-                className="lg:col-span-7 group flex flex-col rounded-apple-xl overflow-hidden bg-surface border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
+                className="lg:col-span-7 group flex flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
               >
-                <div className="relative aspect-[16/10] lg:aspect-[16/11] overflow-hidden bg-white">
+                <div className="relative aspect-[16/10] lg:aspect-[16/11] overflow-hidden bg-surface">
                   {primaryProject.image && (
                     <Image
                       src={primaryProject.image}
@@ -201,7 +201,7 @@ export default function Home() {
                     />
                   )}
                 </div>
-                <div className="p-7 md:p-8 flex flex-col flex-1 justify-between bg-white border-t border-hairline">
+                <div className="p-7 md:p-8 flex flex-col flex-1 justify-between bg-surface-elevated border-t border-hairline">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-ink-muted mb-2.5">
                       <span className="font-medium text-primary">Featured Case Study</span>
@@ -237,7 +237,7 @@ export default function Home() {
                 <Link
                   key={project.id}
                   href={`/portfolio/${project.id}`}
-                  className="group flex-1 flex flex-col sm:flex-row lg:flex-col rounded-apple-xl overflow-hidden bg-white border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
+                  className="group flex-1 flex flex-col sm:flex-row lg:flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
                 >
                   <div className="relative aspect-[16/9] sm:w-48 sm:aspect-auto lg:w-full lg:aspect-[16/8] overflow-hidden bg-surface shrink-0">
                     {project.image && (
@@ -296,7 +296,7 @@ export default function Home() {
             {SERVICES.map((service) => (
               <div
                 key={service.id}
-                className="flex flex-col justify-between p-7 rounded-apple-lg bg-white border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
+                className="flex flex-col justify-between p-7 rounded-apple-lg bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
               >
                 <div>
                   <span className="font-mono tabular-nums text-xs font-medium text-primary">
@@ -396,29 +396,29 @@ export default function Home() {
           </div>
         </AppleSection>
 
-        {/* Closing Obsidian CTA Band */}
-        <AppleSection background="obsidian" padding="md">
+        {/* Closing CTA Band */}
+        <AppleSection background="secondary" padding="md">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-primary-soft tracking-wide mb-2">
+              <p className="text-xs font-medium text-primary tracking-wide mb-2">
                 Available for Select Collaborations
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white text-balance">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-ink text-balance">
                 Ready to craft something enduring?
               </h2>
-              <p className="mt-3 text-base text-neutral-300 leading-relaxed">
+              <p className="mt-3 text-base text-ink-muted leading-relaxed">
                 Let&apos;s discuss your upcoming web application, design system, or team workshop.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <AppleButton
-                variant="dark-primary"
+                variant="primary"
                 size="lg"
                 href="mailto:muhammad.p.widodo@gmail.com"
               >
                 Start a Conversation
               </AppleButton>
-              <AppleButton variant="dark-secondary" size="lg" href="/portfolio">
+              <AppleButton variant="secondary" size="lg" href="/portfolio">
                 View Portfolio
               </AppleButton>
             </div>
@@ -436,7 +436,7 @@ export default function Home() {
           onClick={() => setActiveService(null)}
         >
           <div
-            className="w-full max-w-lg rounded-apple-xl bg-white border border-hairline shadow-apple-xl p-7 md:p-8"
+            className="w-full max-w-lg rounded-apple-xl bg-surface-elevated border border-hairline shadow-apple-xl p-7 md:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

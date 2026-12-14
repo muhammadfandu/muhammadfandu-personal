@@ -47,22 +47,22 @@ export default function PortfolioIndex() {
         </AppleSection>
 
         {/* Closing Collaboration CTA */}
-        <AppleSection background="obsidian" padding="md">
+        <AppleSection background="secondary" padding="md">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-primary-soft tracking-wide mb-2">
+              <p className="text-xs font-medium text-primary tracking-wide mb-2">
                 Next Engagement
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-white text-balance">
+              <h2 className="text-3xl font-bold tracking-tight text-ink text-balance">
                 Interested in collaborating on a product?
               </h2>
-              <p className="mt-3 text-base text-neutral-300 leading-relaxed">
+              <p className="mt-3 text-base text-ink-muted leading-relaxed">
                 Let&apos;s discuss how we can design and engineer your next interface together.
               </p>
             </div>
             <div className="shrink-0">
               <AppleButton
-                variant="dark-primary"
+                variant="primary"
                 size="lg"
                 href="mailto:muhammad.p.widodo@gmail.com"
               >

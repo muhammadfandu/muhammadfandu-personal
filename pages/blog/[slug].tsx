@@ -80,42 +80,42 @@ const BlogDetail: React.FC<BlogDetailProps> = ({ post }) => {
       <Navbar />
 
       <main className="flex-1">
-        {/* Obsidian Article Header */}
-        <section className="bg-obsidian text-white pt-28 pb-14 md:pt-36 md:pb-20">
+        {/* Article Header */}
+        <section className="bg-surface text-ink pt-28 pb-14 md:pt-36 md:pb-20 border-b border-hairline">
           <div className="container-apple">
             <div className="max-w-3xl mx-auto">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-white transition-colors mb-8"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink transition-colors mb-8"
               >
                 ← Back to Blog
               </Link>
 
-              <div className="flex flex-wrap items-center gap-2.5 text-xs text-primary-soft mb-4">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-primary mb-4">
                 <span className="font-medium">{post.category}</span>
-                <span aria-hidden="true" className="text-neutral-600">
+                <span aria-hidden="true" className="text-hairline">
                   ·
                 </span>
-                <time dateTime={post.date} className="font-mono tabular-nums text-neutral-300">
+                <time dateTime={post.date} className="font-mono tabular-nums text-ink-muted">
                   {formattedDate}
                 </time>
-                <span aria-hidden="true" className="text-neutral-600">
+                <span aria-hidden="true" className="text-hairline">
                   ·
                 </span>
-                <span className="font-mono tabular-nums text-neutral-300">{post.readTime}</span>
+                <span className="font-mono tabular-nums text-ink-muted">{post.readTime}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-white text-balance mb-5">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-ink text-balance mb-5">
                 {post.title}
               </h1>
 
-              <p className="text-base md:text-xl text-neutral-300 leading-relaxed">
+              <p className="text-base md:text-xl text-ink-muted leading-relaxed">
                 {post.excerpt}
               </p>
             </div>
 
             <div className="max-w-4xl mx-auto mt-10">
-              <div className="relative aspect-[16/9] rounded-apple-xl overflow-hidden border border-white/10 bg-obsidian-surface">
+              <div className="relative aspect-[16/9] rounded-apple-xl overflow-hidden border border-hairline bg-surface-elevated shadow-apple-lg">
                 {post.featuredImage ? (
                   <Image
                     src={post.featuredImage}

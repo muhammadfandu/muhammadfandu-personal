@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",
     "./pages/**/*.{js,ts,jsx,tsx}",
@@ -14,28 +15,28 @@ module.exports = {
           surface: '#141418',
           elevated: '#1C1C22',
         },
-        canvas: '#FFFFFF',
+        canvas: 'var(--color-background)',
         surface: {
-          DEFAULT: '#F5F5F7',
-          subtle: '#FAFAFC',
+          DEFAULT: 'var(--color-surface)',
+          subtle: 'var(--color-surface-subtle)',
+          elevated: 'var(--color-surface-elevated)',
           light: '#F5F5F7',
           dark: '#141418',
-          glass: 'rgba(255, 255, 255, 0.82)',
+          glass: 'var(--color-nav-glass)',
         },
         ink: {
-          DEFAULT: '#1D1D1F',
-          secondary: '#424245',
-          muted: '#6E6E73',
+          DEFAULT: 'var(--color-foreground)',
+          secondary: 'var(--color-ink-secondary)',
+          muted: 'var(--color-muted)',
         },
         hairline: {
-          DEFAULT: '#E5E5EA',
-          dark: 'rgba(255, 255, 255, 0.12)',
+          DEFAULT: 'var(--color-hairline)',
         },
-        foreground: '#1D1D1F',
-        background: '#FFFFFF',
+        foreground: 'var(--color-foreground)',
+        background: 'var(--color-background)',
         primary: {
-          DEFAULT: '#0D9488',
-          hover: '#0F766E',
+          DEFAULT: 'var(--color-primary)',
+          hover: 'var(--color-primary-dark)',
           glow: '#14B8A6',
           soft: '#2DD4BF',
           50: '#F0FDFA',
@@ -78,8 +79,8 @@ module.exports = {
       },
       boxShadow: {
         apple: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)',
-        'apple-lg': '0 4px 24px rgba(0, 0, 0, 0.06)',
-        'apple-xl': '0 16px 40px rgba(0, 0, 0, 0.10)',
+        'apple-lg': '0 4px 24px rgba(0, 0, 0, 0.07)',
+        'apple-xl': '0 16px 40px rgba(0, 0, 0, 0.12)',
       },
       borderRadius: {
         'apple-sm': '8px',

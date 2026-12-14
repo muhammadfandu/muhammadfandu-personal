@@ -22,7 +22,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, featured = false, onClick }) 
     <article
       onClick={onClick}
       className={`
-        group flex flex-col h-full overflow-hidden rounded-apple-lg bg-white
+        group flex flex-col h-full overflow-hidden rounded-apple-lg bg-surface-elevated
         border border-hairline transition-all duration-apple ease-apple
         ${onClick ? 'cursor-pointer hover:shadow-apple-lg hover:-translate-y-0.5' : ''}
         ${featured ? 'shadow-apple' : ''}

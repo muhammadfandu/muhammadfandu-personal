@@ -5,7 +5,7 @@ import { ThemeProvider } from '../src/theme-provider';
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true}>
       <Component {...pageProps} />
     </ThemeProvider>
   );

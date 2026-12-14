@@ -3,6 +3,8 @@ import projectAnalyticsUi from '@/assets/images/project_analytics_ui_17972253421
 import projectDesignSystem from '@/assets/images/project_design_system_1797225342958.jpg';
 import projectEcommerceUi from '@/assets/images/project_ecommerce_ui_1797225342706.jpg';
 import projectWebCraft from '@/assets/images/project_web_craft_1797225343112.jpg';
+import projectRouteViewMap from '@/assets/images/project_routeview_map_1797228986192.jpg';
+import projectRouteInsight from '@/assets/images/project_route_insight_1797228985813.jpg';
 
 export interface Project {
   id: string;
@@ -26,31 +28,56 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'angular-dashboard',
-    title: 'Modern Analytics Dashboard',
+    id: 'routeview',
+    title: 'RouteView — GPX Route Review & Terrain Analytics',
     category: 'web',
     description:
-      'A comprehensive analytics dashboard built with Angular and modern web technologies for real-time data visualization.',
+      'Inspect .gpx running, trail running, and cycling routes with interactive Google Maps satellite view, elevation profiles, gradient distribution, segment splits, pace estimates, and live weather forecasts.',
     longDescription:
-      'Built a comprehensive analytics dashboard for enterprise clients, featuring real-time data streaming, interactive charts with D3.js, and role-based access control. Implemented responsive design patterns ensuring seamless experience across devices.',
-    image: projectAnalyticsUi,
+      'Built RouteView as a dedicated GPX route review and terrain analytics web application for runners, trail athletes, and cyclists. Drop any .gpx track to inspect the path on interactive Google Maps satellite terrain alongside synchronized elevation profiles, gradient distribution breakdowns, segment splits, pace estimates, and live weather forecasts.',
+    image: projectRouteViewMap,
     visualAccent: 'teal',
-    technologies: ['Angular', 'TypeScript', 'D3.js', 'RxJS', 'Material UI'],
+    technologies: ['React', 'TypeScript', 'Google Maps Platform', 'Tailwind CSS', 'GPX Analytics'],
     features: [
-      'Real-time data streaming with WebSockets',
-      'Interactive data visualizations with D3.js',
-      'Role-based access control system',
-      'Responsive design for all devices',
-      'Export functionality for reports',
-      'Custom dashboard builder',
+      'Interactive Google Maps satellite & terrain view',
+      'Synchronized elevation profile & gradient distribution',
+      'Automated segment splits and pace estimates',
+      'Live route weather forecast integration',
+      'Instant client-side .gpx file inspection',
+      'Responsive light and dark reading modes',
     ],
-    liveUrl: '/portfolio/angular-dashboard',
-    githubUrl: 'https://github.com/muhammadfandu',
+    liveUrl: 'https://routeview.ai.studio',
     featured: true,
     featuredOrder: 1,
-    date: '2024-01-15',
-    role: 'Frontend Lead',
-    client: 'TechCorp Solutions',
+    date: '2026-12-01',
+    role: 'Creator & Frontend Engineer',
+    client: 'RouteView',
+  },
+  {
+    id: 'route-insight',
+    title: 'Route Insight | Route Studio',
+    category: 'web',
+    description:
+      'Drop a GPX file and instantly see the route on a map with its elevation profile, distance, elevation gain and loss for trail runners, hikers, and cyclists.',
+    longDescription:
+      'Designed and launched Route Insight (Route Studio), a fast GPX route exploration web app built for trail runners, hikers, and cyclists. Dropping a GPX file immediately renders the full route map, key distance and elevation gain/loss metrics, and an interactive elevation profile.',
+    image: projectRouteInsight,
+    visualAccent: 'teal',
+    technologies: ['React', 'TypeScript', 'Interactive Mapping', 'GPX Parser', 'Tailwind CSS'],
+    features: [
+      'Instant drag-and-drop GPX file rendering',
+      'Interactive map route inspection',
+      'Distance, elevation gain, and loss breakdown',
+      'Interactive elevation profile curve',
+      'Tailored for trail runners, hikers, and cyclists',
+      'Adaptive light and dark interface',
+    ],
+    liveUrl: 'https://routeinsight.lovable.app',
+    featured: true,
+    featuredOrder: 2,
+    date: '2026-12-01',
+    role: 'Creator & Product Engineer',
+    client: 'Route Studio',
   },
   {
     id: 'design-system',
@@ -73,10 +100,35 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/muhammadfandu',
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 3,
     date: '2024-02-20',
     role: 'Design Systems Engineer',
     client: 'Design Studio Pro',
+  },
+  {
+    id: 'angular-dashboard',
+    title: 'Modern Analytics Dashboard',
+    category: 'web',
+    description:
+      'A comprehensive analytics dashboard built with Angular and modern web technologies for real-time data visualization.',
+    longDescription:
+      'Built a comprehensive analytics dashboard for enterprise clients, featuring real-time data streaming, interactive charts with D3.js, and role-based access control. Implemented responsive design patterns ensuring seamless experience across devices.',
+    image: projectAnalyticsUi,
+    visualAccent: 'teal',
+    technologies: ['Angular', 'TypeScript', 'D3.js', 'RxJS', 'Material UI'],
+    features: [
+      'Real-time data streaming with WebSockets',
+      'Interactive data visualizations with D3.js',
+      'Role-based access control system',
+      'Responsive design for all devices',
+      'Export functionality for reports',
+      'Custom dashboard builder',
+    ],
+    liveUrl: '/portfolio/angular-dashboard',
+    githubUrl: 'https://github.com/muhammadfandu',
+    date: '2024-01-15',
+    role: 'Frontend Lead',
+    client: 'TechCorp Solutions',
   },
   {
     id: 'portfolio-website',
@@ -85,7 +137,7 @@ export const projects: Project[] = [
     description:
       'Modernized portfolio website with crisp Apple-inspired editorial aesthetics, Bento showcases, and responsive craft.',
     longDescription:
-      'Redesigned and developed a modern personal portfolio website with purposeful typography, clean light and obsidian contrast, and accessible interaction patterns. Engineered with Next.js, TypeScript, and Tailwind CSS.',
+      'Redesigned and developed a modern personal portfolio website with purposeful typography, clean light and dark contrast, and accessible interaction patterns. Engineered with Next.js, TypeScript, and Tailwind CSS.',
     image: projectWebCraft,
     visualAccent: 'teal',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Nextra'],
@@ -99,8 +151,6 @@ export const projects: Project[] = [
     ],
     liveUrl: '/',
     githubUrl: 'https://github.com/muhammadfandu/portfolio',
-    featured: true,
-    featuredOrder: 3,
     date: '2024-03-28',
     role: 'Frontend Developer',
     client: 'Personal Project',

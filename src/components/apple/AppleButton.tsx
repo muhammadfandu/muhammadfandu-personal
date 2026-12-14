@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 
 interface AppleButtonProps {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'glass' | 'dark-primary' | 'dark-secondary';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'glass';
   size?: 'sm' | 'md' | 'lg';
   children: React.ReactNode;
   href?: string;
@@ -27,7 +27,6 @@ const AppleButton: React.FC<AppleButtonProps> = ({
   const baseClasses =
     'inline-flex items-center justify-center rounded-apple font-medium whitespace-nowrap shrink-0 transition-all duration-apple ease-apple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
-  // Horizontal padding ~ 2x vertical padding
   const sizeClasses = {
     sm: 'px-4 py-2 text-xs gap-1.5 min-h-[36px]',
     md: 'px-6 py-3 text-sm gap-2 min-h-[44px]',
@@ -36,17 +35,13 @@ const AppleButton: React.FC<AppleButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-primary text-white hover:bg-primary-hover active:scale-[0.99] shadow-sm',
+      'bg-primary text-white dark:text-obsidian dark:font-semibold hover:bg-primary-hover active:scale-[0.99] shadow-sm',
     secondary:
-      'bg-white text-ink border border-hairline hover:bg-surface hover:border-neutral-300',
+      'bg-surface-elevated text-ink border border-hairline hover:bg-surface',
     tertiary:
-      'text-primary hover:text-primary-hover hover:bg-primary-50/70',
+      'text-primary hover:text-primary-hover hover:bg-primary-50/70 dark:hover:bg-primary-900/20',
     glass:
-      'bg-white/10 text-white border border-white/20 backdrop-blur-md hover:bg-white/15',
-    'dark-primary':
-      'bg-primary-500 text-obsidian font-semibold hover:bg-primary-400 active:scale-[0.99]',
-    'dark-secondary':
-      'bg-white/10 text-white border border-white/15 hover:bg-white/15',
+      'bg-surface-elevated/80 text-ink border border-hairline backdrop-blur-md hover:bg-surface',
   };
 
   const disabledClasses = disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer';

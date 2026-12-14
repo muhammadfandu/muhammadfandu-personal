@@ -20,8 +20,8 @@ const AppleSection: React.FC<AppleSectionProps> = ({
   const bgClasses = {
     default: 'bg-canvas text-ink',
     primary: 'bg-canvas text-ink',
-    secondary: 'bg-surface text-ink',
-    obsidian: 'bg-obsidian text-white',
+    secondary: 'bg-surface text-ink border-y border-hairline',
+    obsidian: 'bg-surface text-ink border-y border-hairline',
   };
 
   const paddingClasses = {

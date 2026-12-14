@@ -61,7 +61,7 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
                   onClick={() => setSelectedCategory(category.id)}
                   className={`px-3.5 py-2 rounded-apple-sm text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-apple ${
                     active
-                      ? 'bg-white text-ink shadow-sm'
+                      ? 'bg-surface-elevated text-ink shadow-sm'
                       : 'text-ink-muted hover:text-ink'
                   }`}
                 >
@@ -113,10 +113,23 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
                 visualAccent={project.visualAccent}
                 onClick={() => handleCardClick(project.id)}
                 footer={
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-primary group-hover:text-primary-hover transition-colors">
-                      Case Study →
-                    </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-semibold text-primary group-hover:text-primary-hover transition-colors whitespace-nowrap shrink-0">
+                        Case Study →
+                      </span>
+                      {project.liveUrl && project.liveUrl.startsWith('http') && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-xs font-medium text-ink-secondary hover:text-primary transition-colors whitespace-nowrap shrink-0"
+                        >
+                          Live App ↗
+                        </a>
+                      )}
+                    </div>
 
                     <button
                       type="button"
@@ -146,7 +159,7 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
           onClick={() => setPreviewProject(null)}
         >
           <div
-            className="w-full max-w-3xl rounded-apple-xl overflow-hidden bg-white border border-hairline shadow-apple-xl"
+            className="w-full max-w-3xl rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline shadow-apple-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-[16/9] bg-surface">
@@ -220,6 +233,16 @@ const PortfolioGrid: React.FC<PortfolioGridProps> = ({ projects, showFilters = t
                 >
                   Close
                 </AppleButton>
+                {previewProject.liveUrl && previewProject.liveUrl.startsWith('http') && (
+                  <AppleButton
+                    variant="secondary"
+                    size="sm"
+                    href={previewProject.liveUrl}
+                    target="_blank"
+                  >
+                    Open Live App ↗
+                  </AppleButton>
+                )}
                 <AppleButton
                   variant="primary"
                   size="sm"

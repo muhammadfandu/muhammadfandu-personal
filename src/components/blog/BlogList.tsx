@@ -68,7 +68,7 @@ const BlogList: React.FC<BlogListProps> = ({ posts, showFeatured = true }) => {
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
                 className={`px-3.5 py-2 rounded-apple-sm text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-apple ${
-                  active ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
+                  active ? 'bg-surface-elevated text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {category}
@@ -87,7 +87,7 @@ const BlogList: React.FC<BlogListProps> = ({ posts, showFeatured = true }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles or topics..."
-            className="w-full h-10 pl-9 pr-4 text-sm bg-surface border border-hairline rounded-apple text-ink placeholder:text-ink-muted focus:bg-white focus:border-primary focus:outline-none transition-colors"
+            className="w-full h-10 pl-9 pr-4 text-sm bg-surface border border-hairline rounded-apple text-ink placeholder:text-ink-muted focus:bg-surface-elevated focus:border-primary focus:outline-none transition-colors"
           />
           <svg
             className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"

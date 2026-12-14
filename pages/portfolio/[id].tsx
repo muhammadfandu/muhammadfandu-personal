@@ -55,19 +55,19 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
       <Navbar />
 
       <main className="flex-1">
-        {/* Obsidian Case Study Hero */}
-        <section className="bg-obsidian text-white pt-28 pb-16 md:pt-36 md:pb-20">
+        {/* Case Study Hero */}
+        <section className="bg-surface text-ink pt-28 pb-16 md:pt-36 md:pb-20 border-b border-hairline">
           <div className="container-apple">
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-white transition-colors mb-8"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink transition-colors mb-8"
             >
               ← Back to Portfolio
             </Link>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-xs text-primary-soft mb-3">
+                <div className="flex items-center gap-2 text-xs text-primary mb-3">
                   <span>{categoryLabels[project.category]}</span>
                   {project.featured && (
                     <>
@@ -77,18 +77,18 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
                   )}
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] text-white text-balance mb-5">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] text-ink text-balance mb-5">
                   {project.title}
                 </h1>
 
-                <p className="text-base md:text-lg text-neutral-300 leading-relaxed mb-8">
+                <p className="text-base md:text-lg text-ink-muted leading-relaxed mb-8">
                   {project.description}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
                   {hasValidExternalLiveUrl && (
                     <AppleButton
-                      variant="dark-primary"
+                      variant="primary"
                       size="md"
                       href={project.liveUrl}
                       target={project.liveUrl?.startsWith('http') ? '_blank' : undefined}
@@ -98,7 +98,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
                   )}
                   {project.githubUrl && project.githubUrl !== '#' && (
                     <AppleButton
-                      variant="dark-secondary"
+                      variant="secondary"
                       size="md"
                       href={project.githubUrl}
                       target="_blank"
@@ -107,7 +107,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
                     </AppleButton>
                   )}
                   <AppleButton
-                    variant="dark-secondary"
+                    variant="secondary"
                     size="md"
                     href={`mailto:muhammad.p.widodo@gmail.com?subject=${encodeURIComponent(
                       `Question about ${project.title}`
@@ -119,7 +119,7 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[260px] sm:min-h-[340px] rounded-apple-xl overflow-hidden border border-white/10 bg-obsidian-surface">
+                <div className="relative h-full min-h-[260px] sm:min-h-[340px] rounded-apple-xl overflow-hidden border border-hairline bg-surface-elevated shadow-apple-lg">
                   {project.image ? (
                     <Image
                       src={project.image}
@@ -137,22 +137,22 @@ const PortfolioDetail: React.FC<PortfolioDetailProps> = ({ project }) => {
             </div>
 
             {/* Metadata Strip */}
-            <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="mt-14 pt-8 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-8">
               <div>
-                <p className="text-xs text-neutral-400 mb-1">Role</p>
-                <p className="text-sm font-medium text-white">{project.role || 'Lead Contributor'}</p>
+                <p className="text-xs text-ink-muted mb-1">Role</p>
+                <p className="text-sm font-medium text-ink">{project.role || 'Lead Contributor'}</p>
               </div>
               <div>
-                <p className="text-xs text-neutral-400 mb-1">Client</p>
-                <p className="text-sm font-medium text-white">{project.client || 'Independent'}</p>
+                <p className="text-xs text-ink-muted mb-1">Client</p>
+                <p className="text-sm font-medium text-ink">{project.client || 'Independent'}</p>
               </div>
               <div>
-                <p className="text-xs text-neutral-400 mb-1">Completed</p>
-                <p className="font-mono tabular-nums text-sm font-medium text-white">{formattedDate}</p>
+                <p className="text-xs text-ink-muted mb-1">Completed</p>
+                <p className="font-mono tabular-nums text-sm font-medium text-ink">{formattedDate}</p>
               </div>
               <div>
-                <p className="text-xs text-neutral-400 mb-1">Discipline</p>
-                <p className="text-sm font-medium text-white">{categoryLabels[project.category]}</p>
+                <p className="text-xs text-ink-muted mb-1">Discipline</p>
+                <p className="text-sm font-medium text-ink">{categoryLabels[project.category]}</p>
               </div>
             </div>
           </div>

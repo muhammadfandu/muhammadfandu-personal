@@ -48,29 +48,29 @@ export default function BlogIndex() {
           <BlogList posts={posts} showFeatured={true} />
         </AppleSection>
 
-        {/* Closing Obsidian CTA */}
-        <AppleSection background="obsidian" padding="md">
+        {/* Closing CTA */}
+        <AppleSection background="secondary" padding="md">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium text-primary-soft tracking-wide mb-2">
+              <p className="text-xs font-medium text-primary tracking-wide mb-2">
                 Stay in Touch
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-white text-balance">
+              <h2 className="text-3xl font-bold tracking-tight text-ink text-balance">
                 Have a topic or engineering question?
               </h2>
-              <p className="mt-3 text-base text-neutral-300 leading-relaxed">
+              <p className="mt-3 text-base text-ink-muted leading-relaxed">
                 Reach out directly by email or browse the technical documentation notes.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <AppleButton
-                variant="dark-primary"
+                variant="primary"
                 size="lg"
                 href="mailto:muhammad.p.widodo@gmail.com"
               >
                 Send an Email
               </AppleButton>
-              <AppleButton variant="dark-secondary" size="lg" href="/Docs">
+              <AppleButton variant="secondary" size="lg" href="/Docs">
                 Browse Docs
               </AppleButton>
             </div>

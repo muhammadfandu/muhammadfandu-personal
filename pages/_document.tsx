@@ -11,7 +11,7 @@ export default function Document() {
           rel="stylesheet"
         />
       </Head>
-      <body className="bg-white text-[#1D1D1F] antialiased">
+      <body className="bg-canvas text-ink antialiased">
         <Main />
         <NextScript />
       </body>

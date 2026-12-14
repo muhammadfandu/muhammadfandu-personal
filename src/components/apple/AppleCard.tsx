@@ -19,9 +19,9 @@ export const ArtworkFallback: React.FC<{ title: string; accent?: 'teal' | 'slate
   accent = 'teal',
 }) => {
   const gradientMap = {
-    teal: 'from-[#F0FDFA] via-[#F5F5F7] to-[#CCFBF1]/70',
-    slate: 'from-[#F5F5F7] via-[#FAFAFC] to-[#E5E5EA]/80',
-    amber: 'from-[#FAFAFC] via-[#F5F5F7] to-[#E6F4F1]',
+    teal: 'from-[#F0FDFA] via-[#F5F5F7] to-[#CCFBF1]/70 dark:from-[#102624] dark:via-[#141418] dark:to-[#0F2F2B]',
+    slate: 'from-[#F5F5F7] via-[#FAFAFC] to-[#E5E5EA]/80 dark:from-[#16161B] dark:via-[#141418] dark:to-[#1F1F26]',
+    amber: 'from-[#FAFAFC] via-[#F5F5F7] to-[#E6F4F1] dark:from-[#15181C] dark:via-[#141418] dark:to-[#132624]',
   };
 
   return (
@@ -29,7 +29,7 @@ export const ArtworkFallback: React.FC<{ title: string; accent?: 'teal' | 'slate
       className={`w-full h-full bg-gradient-to-br ${gradientMap[accent]} flex flex-col justify-between p-6 select-none`}
     >
       <div className="flex items-center justify-between">
-        <span className="w-8 h-8 rounded-lg bg-white border border-hairline flex items-center justify-center text-primary">
+        <span className="w-8 h-8 rounded-lg bg-surface-elevated border border-hairline flex items-center justify-center text-primary">
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h10M4 18h14" />
           </svg>
@@ -62,7 +62,7 @@ const AppleCard: React.FC<AppleCardProps> = ({
     <article
       onClick={onClick}
       className={`
-        group flex flex-col h-full overflow-hidden rounded-apple-lg bg-white
+        group flex flex-col h-full overflow-hidden rounded-apple-lg bg-surface-elevated
         border border-hairline transition-all duration-apple ease-apple
         ${onClick ? 'cursor-pointer hover:shadow-apple-lg hover:-translate-y-0.5' : ''}
         ${featured ? 'shadow-apple' : ''}
