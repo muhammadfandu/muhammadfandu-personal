@@ -8,87 +8,84 @@ module.exports = {
   ],
   theme: {
     extend: {
-      // Apple-inspired color palette
       colors: {
-        // Neutral grays
-        'neutral-50': '#fafafa',
-        'neutral-100': '#f5f5f5',
-        'neutral-200': '#e5e5e5',
-        'neutral-300': '#d4d4d4',
-        'neutral-400': '#a3a3a3',
-        'neutral-500': '#8f8f8f',
-        'neutral-600': '#525252',
-        'neutral-700': '#404040',
-        'neutral-800': '#262626',
-        'neutral-900': '#171717',
-
-        // Primary accent (Apple uses blue, we'll use refined teal)
-        'primary-50': '#f0fdfa',
-        'primary-100': '#ccfbf1',
-        'primary-200': '#99f6e4',
-        'primary-300': '#5eead4',
-        'primary-400': '#2dd4bf',
-        'primary-500': '#14b8a6',
-        'primary-600': '#0d9488',
-        'primary-700': '#0f766e',
-        'primary-800': '#115e59',
-        'primary-900': '#134e4a',
-
-        // Surface colors for glassmorphism
+        obsidian: {
+          DEFAULT: '#0A0A0C',
+          surface: '#141418',
+          elevated: '#1C1C22',
+        },
+        canvas: '#FFFFFF',
         surface: {
-          light: 'rgba(255, 255, 255, 0.8)',
-          dark: 'rgba(30, 30, 30, 0.8)',
-          glass: 'rgba(255, 255, 255, 0.25)',
+          DEFAULT: '#F5F5F7',
+          subtle: '#FAFAFC',
+          light: '#F5F5F7',
+          dark: '#141418',
+          glass: 'rgba(255, 255, 255, 0.82)',
+        },
+        ink: {
+          DEFAULT: '#1D1D1F',
+          secondary: '#424245',
+          muted: '#6E6E73',
+        },
+        hairline: {
+          DEFAULT: '#E5E5EA',
+          dark: 'rgba(255, 255, 255, 0.12)',
+        },
+        foreground: '#1D1D1F',
+        background: '#FFFFFF',
+        primary: {
+          DEFAULT: '#0D9488',
+          hover: '#0F766E',
+          glow: '#14B8A6',
+          soft: '#2DD4BF',
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          200: '#99F6E4',
+          300: '#5EEAD4',
+          400: '#2DD4BF',
+          500: '#14B8A6',
+          600: '#0D9488',
+          700: '#0F766E',
+          800: '#115E59',
+          900: '#134E4A',
+        },
+        neutral: {
+          50: '#FAFAFC',
+          100: '#F5F5F7',
+          200: '#E5E5EA',
+          300: '#D2D2D7',
+          400: '#A1A1A6',
+          500: '#86868B',
+          600: '#6E6E73',
+          700: '#424245',
+          800: '#1D1D1F',
+          900: '#0A0A0C',
         },
       },
-
-      // Typography - Apple uses SF Pro, we'll use Inter as fallback
       fontFamily: {
-        'apple': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Inter', 'Helvetica Neue', 'sans-serif'],
-        'display': ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        apple: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-
-      // Animations - Apple-like easing
       transitionDuration: {
-        'apple': '300ms',
-        'apple-slow': '500ms',
+        apple: '180ms',
+        'apple-slow': '320ms',
       },
       transitionTimingFunction: {
-        'apple': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-        'apple-spring': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        apple: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
-
-      // Enhanced spacing via apples design
-      spacing: {
-        '18': '4.5rem',
-        '72': '18rem',
-        '84': '21rem',
-        '96': '24rem',
-      },
-
-      // Apple-style shadows
       boxShadow: {
-        'apple': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
-        'apple-lg': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-        'apple-xl': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+        apple: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04)',
+        'apple-lg': '0 4px 24px rgba(0, 0, 0, 0.06)',
+        'apple-xl': '0 16px 40px rgba(0, 0, 0, 0.10)',
       },
-
-      // Blur for glassmorphism
-      backdropBlur: {
-        xs: '2px',
-        sm: '4px',
-        md: '12px',
-        lg: '16px',
-        xl: '24px',
-      },
-
-      // Refined border radius
       borderRadius: {
-        'apple-sm': '4px',
-        'apple': '8px',
-        'apple-lg': '12px',
-        'apple-xl': '18px',
+        'apple-sm': '8px',
+        apple: '12px',
+        'apple-lg': '16px',
+        'apple-xl': '20px',
         'apple-2xl': '24px',
       },
     },
@@ -96,4 +93,4 @@ module.exports = {
   plugins: [
     require('@headlessui/tailwindcss'),
   ],
-}
+};

@@ -1,6 +1,7 @@
-import React from 'react';
-import { BlogPost } from '@/data/blog';
+import React, { useState } from 'react';
 import Image from 'next/image';
+import { BlogPost } from '@/data/blog';
+import { ArtworkFallback } from '../apple/AppleCard';
 
 interface BlogCardProps {
   post: BlogPost;
@@ -9,76 +10,66 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post, featured = false, onClick }) => {
+  const [imgError, setImgError] = useState(false);
+
+  const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
   return (
     <article
       onClick={onClick}
       className={`
-        cursor-pointer overflow-hidden rounded-apple-lg
-        ${featured ? 'shadow-lg' : 'shadow'}
-        hover:shadow-apple-xl hover:scale-105
-        transition-all duration-apple
-        bg-white dark:bg-neutral-100
+        group flex flex-col h-full overflow-hidden rounded-apple-lg bg-white
+        border border-hairline transition-all duration-apple ease-apple
+        ${onClick ? 'cursor-pointer hover:shadow-apple-lg hover:-translate-y-0.5' : ''}
+        ${featured ? 'shadow-apple' : ''}
       `}
     >
-      {post.featuredImage && (
-        <div className="relative aspect-video overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+        {post.featuredImage && !imgError ? (
           <Image
             src={post.featuredImage}
             alt={post.title}
-            className="w-full h-full object-cover transition-transform duration-apple hover:scale-105"
+            fill
+            onError={() => setImgError(true)}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-apple-slow ease-apple group-hover:scale-[1.03]"
           />
-          {featured && (
-            <div className="absolute top-4 left-4">
-              <span className="bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                Featured
-              </span>
-            </div>
-          )}
-        </div>
-      )}
+        ) : (
+          <ArtworkFallback title={post.title} accent={post.visualAccent} />
+        )}
+      </div>
 
-      <div className="p-6">
-        <div className="flex items-center gap-4 text-sm text-neutral-500 mb-4">
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted mb-2.5">
+          <span className="font-medium text-primary">
+            {featured ? `Featured · ${post.category}` : post.category}
+          </span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={post.date} className="font-mono tabular-nums">
+            {formattedDate}
           </time>
-          <span>•</span>
-          <span>{post.readTime}</span>
-          <span>•</span>
-          <span className="capitalize">{post.category}</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono tabular-nums">{post.readTime}</span>
         </div>
 
-        <h3 className="text-xl font-semibold text-foreground mb-3 hover:text-primary transition-colors">
+        <h3 className="text-lg font-semibold text-ink tracking-tight mb-2.5 group-hover:text-primary transition-colors duration-apple">
           {post.title}
         </h3>
 
-        <p className="text-neutral-600 line-clamp-3 mb-4">
+        <p className="text-ink-muted text-sm leading-relaxed line-clamp-3 flex-1 mb-4">
           {post.excerpt}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-4">
-          {post.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-1 bg-primary-50 text-primary-700 text-xs rounded-apple-sm font-medium"
-            >
-              {tag}
-            </span>
-          ))}
-          {post.tags.length > 3 && (
-            <span className="px-2 py-1 bg-gray-100 text-neutral-600 text-xs rounded-apple-sm">
-              +{post.tags.length - 3} more
-            </span>
-          )}
-        </div>
-
-        <div className="pt-4 border-t border-gray-200">
-          <span className="text-primary font-medium text-sm hover:text-primary-600 transition-colors">
-            Read Article →
+        <div className="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+          <span className="text-xs text-ink-muted truncate">
+            {post.tags.slice(0, 3).join(' · ')}
+          </span>
+          <span className="text-xs font-semibold text-primary whitespace-nowrap shrink-0">
+            Read →
           </span>
         </div>
       </div>

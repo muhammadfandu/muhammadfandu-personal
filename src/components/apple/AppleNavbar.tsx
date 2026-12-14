@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { AppleThemeToggle } from './AppleThemeToggle';
+import { useRouter } from 'next/router';
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -11,74 +11,106 @@ const navigation = [
 
 export const AppleNavbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter();
+
+  const isActive = (href: string) => {
+    if (href === '/') return router.pathname === '/';
+    return router.pathname.toLowerCase().startsWith(href.toLowerCase());
+  };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-100 backdrop-blur-xl border-b border-white/20">
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-xl font-bold text-primary">MF</span>
-            <span className="text-sm font-medium text-gray-800 hidden sm:block">
-              Muhammad Fandu
-            </span>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-black/[0.06]">
+      <div className="container-apple h-14 flex items-center justify-between gap-8">
+        {/* Zone 1: Single text element wordmark */}
+        <Link
+          href="/"
+          className="text-[15px] font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 hover:text-primary transition-colors duration-apple"
+        >
+          Muhammad Fandu
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navigation.map((item) => (
+        {/* Zone 2: Clean single-line navigation links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {navigation.map((item) => {
+            const active = isActive(item.href);
+            return (
               <Link
                 key={item.name}
                 href={item.href}
-                className="group relative text-gray-600 hover:text-primary transition-colors"
+                className={`relative py-1 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-apple ${
+                  active ? 'text-primary' : 'text-ink-muted hover:text-ink'
+                }`}
               >
-                <span className="font-medium">{item.name}</span>
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                {item.name}
+                <span
+                  className={`absolute bottom-0 left-0 h-[1.5px] bg-primary transition-all duration-apple ease-apple ${
+                    active ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
               </Link>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
-          {/* Right Side - Theme Toggle */}
-          {/* <div className="hidden md:flex items-center space-x-4">
-            <AppleThemeToggle />
-          </div> */}
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-gray-100"
-            aria-label="Toggle menu"
+        {/* Zone 3: Single primary action + mobile drawer trigger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href="mailto:muhammad.p.widodo@gmail.com"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-lg transition-colors duration-apple whitespace-nowrap shrink-0"
           >
-            <div className="space-y-1">
-              <div className="w-6 h-0.5 bg-gray-600"></div>
-              <div className="w-6 h-0.5 bg-gray-600"></div>
-              <div className="w-6 h-0.5 bg-gray-600"></div>
-            </div>
+            Contact
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-ink hover:bg-surface transition-colors duration-apple"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
           </button>
         </div>
+      </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-gray-200">
-            <div className="flex flex-col space-y-4">
-              {navigation.map((item) => (
+      {/* Mobile Navigation Drawer */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-hairline">
+          <nav aria-label="Mobile navigation" className="container-apple py-4 flex flex-col gap-1">
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+              return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-600 hover:text-primary transition-colors py-2"
                   onClick={() => setIsMenuOpen(false)}
+                  className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-apple ${
+                    active ? 'bg-primary-50 text-primary' : 'text-ink-secondary hover:bg-surface hover:text-ink'
+                  }`}
                 >
                   {item.name}
                 </Link>
-              ))}
-              {/* <div className="pt-4 border-t border-gray-200">
-                <AppleThemeToggle />
-              </div> */}
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+              );
+            })}
+            <a
+              href="mailto:muhammad.p.widodo@gmail.com"
+              onClick={() => setIsMenuOpen(false)}
+              className="mt-2 px-4 py-2.5 rounded-lg text-sm font-medium text-center text-white bg-primary hover:bg-primary-hover transition-colors duration-apple"
+            >
+              Contact
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

@@ -14,67 +14,69 @@ export default function BlogIndex() {
   const posts = getPublishedPosts();
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Head>
         <title>Blog • Muhammad Fandu</title>
-        <meta name="description" content="Explore insights on web development, design, and consulting from Muhammad Fandu." />
+        <meta
+          name="description"
+          content="Essays and field notes on frontend engineering, design systems, TypeScript, and consulting by Muhammad Fandu."
+        />
       </Head>
 
       <Navbar />
 
-      {/* Hero Section */}
-      <AppleSection background="primary" padding="lg">
-        <div className="text-center max-w-4xl mx-auto">
-          <AppleTypography
-            variant="h1"
-            gradient
-            className="mb-6"
-          >
-            Blog
-          </AppleTypography>
-          <AppleTypography variant="lg" color="neutral" className="mb-12">
-            Insights on web development, design patterns, consulting strategies,
-            and everything in between. Sharing knowledge to help others grow.
-          </AppleTypography>
-        </div>
-      </AppleSection>
-
-      {/* Articles List */}
-      <AppleSection background="primary" padding="none">
-        <div className="container-apple">
-          <BlogList posts={posts} showFeatured={true} />
-        </div>
-      </AppleSection>
-
-      {/* CTA Section */}
-      <AppleSection background="secondary" padding="lg">
-        <div className="container-apple text-center max-w-3xl mx-auto">
-          <AppleTypography variant="h2" color="primary" className="mb-4">
-            Stay Updated
-          </AppleTypography>
-          <AppleTypography variant="lg" color="neutral" className="mb-8">
-            Get notified when new articles are published and never miss insights
-            on the latest in web development and design.
-          </AppleTypography>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <AppleButton
-              variant="primary"
-              size="lg"
-              href="mailto:muhammad.pe.widodo@gmail.com"
-            >
-              Subscribe via Email
-            </AppleButton>
-            <AppleButton
-              variant="secondary"
-              size="lg"
-              href="/rss.xml"
-            >
-              RSS Feed
-            </AppleButton>
+      <main className="flex-1">
+        {/* Editorial Header */}
+        <section className="pt-28 pb-12 md:pt-36 md:pb-16 bg-surface border-b border-hairline">
+          <div className="container-apple">
+            <div className="max-w-3xl">
+              <p className="text-xs font-medium text-primary tracking-wide mb-3">
+                Journal & Field Notes
+              </p>
+              <AppleTypography variant="h1" className="mb-5">
+                Writing on Craft & Code
+              </AppleTypography>
+              <AppleTypography variant="lg" color="neutral">
+                Practical essays on React architecture, TypeScript patterns, tokenized design systems, and navigating a career in software engineering.
+              </AppleTypography>
+            </div>
           </div>
-        </div>
-      </AppleSection>
+        </section>
+
+        {/* Filterable Articles */}
+        <AppleSection background="primary" padding="md">
+          <BlogList posts={posts} showFeatured={true} />
+        </AppleSection>
+
+        {/* Closing Obsidian CTA */}
+        <AppleSection background="obsidian" padding="md">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-primary-soft tracking-wide mb-2">
+                Stay in Touch
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-white text-balance">
+                Have a topic or engineering question?
+              </h2>
+              <p className="mt-3 text-base text-neutral-300 leading-relaxed">
+                Reach out directly by email or browse the technical documentation notes.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <AppleButton
+                variant="dark-primary"
+                size="lg"
+                href="mailto:muhammad.p.widodo@gmail.com"
+              >
+                Send an Email
+              </AppleButton>
+              <AppleButton variant="dark-secondary" size="lg" href="/Docs">
+                Browse Docs
+              </AppleButton>
+            </div>
+          </div>
+        </AppleSection>
+      </main>
 
       <Footer />
     </div>

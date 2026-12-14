@@ -1,50 +1,82 @@
+import Head from 'next/head';
 import Navbar from '../layout/navbar';
-import styles from './../../styles/Home.module.css';
+import Footer from '../layout/footer';
+import { AppleSection, AppleTypography } from '@/components/apple';
 
-const BlogIndex = (props: any) => {
+const PrivacyPolicy = () => {
+  return (
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      <Head>
+        <title>Privacy Policy • Muhammad Fandu</title>
+        <meta name="description" content="Privacy Policy for Muhammad Fandu's personal website." />
+      </Head>
 
-    return (
+      <Navbar />
 
-        <>
-            <Navbar></Navbar>
+      <main className="flex-1">
+        <section className="pt-28 pb-12 md:pt-36 md:pb-16 bg-surface border-b border-hairline">
+          <div className="container-apple">
+            <div className="max-w-3xl">
+              <p className="text-xs font-medium text-primary tracking-wide mb-3">
+                Legal & Transparency
+              </p>
+              <AppleTypography variant="h1" className="mb-4">
+                Privacy Policy
+              </AppleTypography>
+              <AppleTypography variant="lg" color="neutral">
+                How visitor information is handled on Muhammad Fandu&apos;s personal website.
+              </AppleTypography>
+            </div>
+          </div>
+        </section>
 
-            <main className={styles.main}>
+        <AppleSection background="primary" padding="md">
+          <div className="max-w-[68ch] space-y-6 text-ink-secondary text-base leading-relaxed">
+            <p>
+              At Muhammad Fandu Personal, one of our main priorities is the privacy of our visitors. This Privacy Policy document outlines the types of information that may be collected and recorded and how it is used.
+            </p>
+            <p>
+              If you have additional questions or require more information about this Privacy Policy, please contact{' '}
+              <a
+                href="mailto:muhammad.p.widodo@gmail.com"
+                className="text-primary hover:underline font-medium"
+              >
+                muhammad.p.widodo@gmail.com
+              </a>
+              .
+            </p>
 
-                <div className="bg-slate-800 relative px-20 pt-[50px] pb-[50px] lg:pt-[50px]">
-                    <div className="container px-80">
+            <h2 className="text-xl font-semibold text-ink pt-4">Log Files</h2>
+            <p>
+              Standard hosting infrastructure may maintain server access logs when visitors browse pages. Information logged typically includes browser type, Internet Service Provider (ISP), timestamps, referring or exit pages, and aggregate request counts. These records are used strictly for technical diagnostics, reliability monitoring, and site administration and are not linked to personally identifiable details.
+            </p>
 
-                        <h1 className="text-slate-200 text-center text-2xl mb-8">Privacy Policy for Muhammadfandu Personal</h1>
+            <h2 className="text-xl font-semibold text-ink pt-4">Third-Party Links & Services</h2>
+            <p>
+              This website includes links to external platforms such as LinkedIn, Medium, Instagram, and GitHub. This Privacy Policy does not apply to external websites or services; we encourage you to review the respective privacy policies of any third-party sites you visit.
+            </p>
 
-                        <p>At Muhammadfandu Personal, accessible from muhammadfandu.vercel.app, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Muhammadfandu Personal and how we use it.</p>
-                        <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.</p>
+            <h2 className="text-xl font-semibold text-ink pt-4">Children&apos;s Information</h2>
+            <p>
+              Muhammad Fandu Personal does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe a child provided such information, please reach out immediately so it can be promptly removed.
+            </p>
 
-                        <h2 className='text-xl mt-4'>Log Files</h2>
-                        <p>Muhammadfandu Personal follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services&apos; analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users&apos; movement on the website, and gathering demographic information. Our Privacy Policy was created with the help of the <a href="https://www.privacypolicyonline.com/privacy-policy-generator/">Privacy Policy Generator</a>.</p>
+            <h2 className="text-xl font-semibold text-ink pt-4">Online Privacy Policy Only</h2>
+            <p>
+              This Privacy Policy applies solely to online activities on this website and is not applicable to information collected offline or via other channels.
+            </p>
 
-                        <h2 className='text-xl mt-4'>Privacy Policies</h2>
-                        <p>You may consult this list to find the Privacy Policy for each of the advertising partners of Muhammadfandu Personal.</p>
-                        <p>Third-party ad servers or ad networks uses technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on Muhammadfandu Personal, which are sent directly to users&apos; browser. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
-                        <p>Note that Muhammadfandu Personal has no access to or control over these cookies that are used by third-party advertisers.</p>
+            <h2 className="text-xl font-semibold text-ink pt-4">Consent</h2>
+            <p>
+              By using this website, you hereby consent to this Privacy Policy.
+            </p>
+          </div>
+        </AppleSection>
+      </main>
 
-                        <h2 className='text-xl mt-4'>Third Party Privacy Policies</h2>
-                        <p>Muhammadfandu Personal&apos;s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options. </p>
-                        <p>You can choose to disable cookies through your individual browser options. To know more detailed information about cookie management with specific web browsers, it can be found at the browsers&apos; respective websites. What Are Cookies?</p>
+      <Footer />
+    </div>
+  );
+};
 
-                        <h2 className='text-xl mt-4'>Children&apos;s Information</h2>
-                        <p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
-                        <p>Muhammadfandu Personal does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>
-
-                        <h2 className='text-xl mt-4'>Online Privacy Policy Only</h2>
-                        <p>This Privacy Policy applies only to our online activities and is valid for visitors to our website with regards to the information that they shared and/or collect in Muhammadfandu Personal. This policy is not applicable to any information collected offline or via channels other than this website.</p>
-
-                        <h2 className='text-xl mt-4'>Consent</h2>
-                        <p>By using our website, you hereby consent to our Privacy Policy and agree to its Terms and Conditions.</p>
-
-                    </div>
-                </div>
-            </main >
-        </>
-    )
-}
-
-export default BlogIndex;
+export default PrivacyPolicy;

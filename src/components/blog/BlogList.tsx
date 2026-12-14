@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { BlogPost } from '@/data/blog';
 import BlogCard from './BlogCard';
@@ -11,8 +11,39 @@ interface BlogListProps {
 
 const BlogList: React.FC<BlogListProps> = ({ posts, showFeatured = true }) => {
   const router = useRouter();
-  const featuredPosts = posts.filter(p => p.featured).slice(0, 3);
-  const regularPosts = posts.filter(p => !featuredPosts.includes(p));
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(posts.map((p) => p.category)));
+    return ['All', ...unique];
+  }, [posts]);
+
+  const filteredPosts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return posts.filter((post) => {
+      const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
+      const matchesSearch =
+        !query ||
+        post.title.toLowerCase().includes(query) ||
+        post.excerpt.toLowerCase().includes(query) ||
+        post.tags.some((t) => t.toLowerCase().includes(query));
+      return matchesCategory && matchesSearch;
+    });
+  }, [posts, selectedCategory, searchQuery]);
+
+  const isDefaultView = selectedCategory === 'All' && searchQuery.trim() === '';
+  const featuredPosts = useMemo(
+    () => (showFeatured && isDefaultView ? posts.filter((p) => p.featured).slice(0, 2) : []),
+    [posts, showFeatured, isDefaultView]
+  );
+  const gridPosts = useMemo(
+    () =>
+      isDefaultView && featuredPosts.length > 0
+        ? filteredPosts.filter((p) => !featuredPosts.some((f) => f.id === p.id))
+        : filteredPosts,
+    [filteredPosts, featuredPosts, isDefaultView]
+  );
 
   const handlePostClick = (slug: string) => {
     router.push(`/blog/${slug}`);
@@ -20,25 +51,116 @@ const BlogList: React.FC<BlogListProps> = ({ posts, showFeatured = true }) => {
 
   return (
     <div>
-      {showFeatured && featuredPosts.length > 0 && (
-        <div className="mb-16">
-          <AppleGrid columns={3} gap="lg">
-            {featuredPosts.map((post) => (
-              <div key={post.id} onClick={() => handlePostClick(post.slug)} className="cursor-pointer transition-transform duration-apple hover:scale-105">
-                <BlogCard post={post} featured={true} />
-              </div>
-            ))}
-          </AppleGrid>
+      {/* Filter & Search Bar */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-hairline">
+        <div
+          role="tablist"
+          aria-label="Filter articles by topic"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-apple bg-surface border border-hairline self-start"
+        >
+          {categories.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(category)}
+                className={`px-3.5 py-2 rounded-apple-sm text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-apple ${
+                  active ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <label htmlFor="blog-search" className="sr-only">
+            Search articles
+          </label>
+          <input
+            id="blog-search"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search articles or topics..."
+            className="w-full h-10 pl-9 pr-4 text-sm bg-surface border border-hairline rounded-apple text-ink placeholder:text-ink-muted focus:bg-white focus:border-primary focus:outline-none transition-colors"
+          />
+          <svg
+            className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.75}
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Empty State */}
+      {filteredPosts.length === 0 ? (
+        <div className="py-16 text-center rounded-apple-lg bg-surface border border-hairline">
+          <p className="text-base font-medium text-ink">No articles match your filter.</p>
+          <p className="mt-1 text-sm text-ink-muted">
+            Try clearing your search term or switching topics.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCategory('All');
+              setSearchQuery('');
+            }}
+            className="mt-4 px-4 py-2 text-xs font-medium text-white bg-primary hover:bg-primary-hover rounded-apple transition-colors"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-12">
+          {/* Featured Essays Row */}
+          {featuredPosts.length > 0 && (
+            <div>
+              <p className="text-xs font-medium text-primary tracking-wide mb-4">
+                Featured Essays
+              </p>
+              <AppleGrid columns={2} gap="lg">
+                {featuredPosts.map((post) => (
+                  <BlogCard
+                    key={post.id}
+                    post={post}
+                    featured={true}
+                    onClick={() => handlePostClick(post.slug)}
+                  />
+                ))}
+              </AppleGrid>
+            </div>
+          )}
+
+          {/* All Remaining / Filtered Articles */}
+          {gridPosts.length > 0 && (
+            <div>
+              {featuredPosts.length > 0 && (
+                <p className="text-xs font-medium text-ink-muted tracking-wide mb-4">
+                  More Articles
+                </p>
+              )}
+              <AppleGrid columns={3} gap="lg">
+                {gridPosts.map((post) => (
+                  <BlogCard
+                    key={post.id}
+                    post={post}
+                    onClick={() => handlePostClick(post.slug)}
+                  />
+                ))}
+              </AppleGrid>
+            </div>
+          )}
         </div>
       )}
-
-      <AppleGrid columns={3} gap="lg">
-        {posts.map((post) => (
-          <div key={post.id} onClick={() => handlePostClick(post.slug)} className="cursor-pointer transition-transform duration-apple hover:scale-105">
-            <BlogCard post={post} />
-          </div>
-        ))}
-      </AppleGrid>
     </div>
   );
 };

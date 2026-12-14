@@ -3,9 +3,10 @@ import React from 'react';
 interface AppleSectionProps {
   children: React.ReactNode;
   className?: string;
-  background?: 'default' | 'primary' | 'secondary';
-  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'xs';
+  background?: 'default' | 'primary' | 'secondary' | 'obsidian';
+  padding?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   fullWidth?: boolean;
+  id?: string;
 }
 
 const AppleSection: React.FC<AppleSectionProps> = ({
@@ -14,29 +15,29 @@ const AppleSection: React.FC<AppleSectionProps> = ({
   background = 'default',
   padding = 'lg',
   fullWidth = false,
+  id,
 }) => {
   const bgClasses = {
-    default: 'bg-background',
-    primary: 'bg-white',
-    secondary: 'bg-surface-light',
+    default: 'bg-canvas text-ink',
+    primary: 'bg-canvas text-ink',
+    secondary: 'bg-surface text-ink',
+    obsidian: 'bg-obsidian text-white',
   };
 
   const paddingClasses = {
     none: '',
-    sm: 'py-12',
-    md: 'py-20',
-    lg: 'py-32',
-    xl: 'py-40',
     xs: 'py-8',
+    sm: 'py-12 md:py-16',
+    md: 'py-16 md:py-24',
+    lg: 'py-20 md:py-28',
+    xl: 'py-24 md:py-32',
   };
 
   const containerClass = fullWidth ? '' : 'container-apple';
 
   return (
-    <section className={`${paddingClasses[padding]} ${bgClasses[background]}`}>
-      <div className={`${containerClass} ${className}`}>
-        {children}
-      </div>
+    <section id={id} className={`${paddingClasses[padding]} ${bgClasses[background]}`}>
+      <div className={`${containerClass} ${className}`}>{children}</div>
     </section>
   );
 };

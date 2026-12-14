@@ -11,21 +11,24 @@ interface AppleGridProps {
 const AppleGrid: React.FC<AppleGridProps> = ({
   children,
   columns = 3,
-  gap = 'lg',
+  gap = 'md',
   className = '',
   responsive = true,
 }) => {
   const gapClasses = {
     none: 'gap-0',
     sm: 'gap-4',
-    md: 'gap-8',
-    lg: 'gap-12',
-    xl: 'gap-16',
+    md: 'gap-6',
+    lg: 'gap-8',
+    xl: 'gap-12',
   };
 
-  const columnsClasses = typeof columns === 'number'
-    ? `grid-cols-1 md:grid-cols-2 ${columns >= 3 ? 'lg:grid-cols-3' : ''} ${columns === 4 ? 'xl:grid-cols-4' : ''}`
-    : 'grid-cols-auto';
+  const columnsClasses =
+    typeof columns === 'number'
+      ? `grid-cols-1 ${columns >= 2 ? 'md:grid-cols-2' : ''} ${columns >= 3 ? 'lg:grid-cols-3' : ''} ${
+          columns === 4 ? 'xl:grid-cols-4' : ''
+        }`
+      : 'grid-cols-auto';
 
   if (columns === 'auto' && responsive) {
     return (
@@ -35,11 +38,7 @@ const AppleGrid: React.FC<AppleGridProps> = ({
     );
   }
 
-  return (
-    <div className={`grid ${columnsClasses} ${gapClasses[gap]} ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`grid ${columnsClasses} ${gapClasses[gap]} ${className}`}>{children}</div>;
 };
 
 export default AppleGrid;

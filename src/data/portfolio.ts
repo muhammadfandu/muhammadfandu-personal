@@ -1,11 +1,18 @@
+import { StaticImageData } from 'next/image';
+import projectAnalyticsUi from '@/assets/images/project_analytics_ui_1797225342194.jpg';
+import projectDesignSystem from '@/assets/images/project_design_system_1797225342958.jpg';
+import projectEcommerceUi from '@/assets/images/project_ecommerce_ui_1797225342706.jpg';
+import projectWebCraft from '@/assets/images/project_web_craft_1797225343112.jpg';
+
 export interface Project {
   id: string;
   title: string;
   category: 'web' | 'design' | 'consulting';
   description: string;
   longDescription?: string;
-  image: string;
-  images?: string[];
+  image?: string | StaticImageData;
+  images?: (string | StaticImageData)[];
+  visualAccent?: 'teal' | 'slate' | 'amber';
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;
@@ -26,7 +33,8 @@ export const projects: Project[] = [
       'A comprehensive analytics dashboard built with Angular and modern web technologies for real-time data visualization.',
     longDescription:
       'Built a comprehensive analytics dashboard for enterprise clients, featuring real-time data streaming, interactive charts with D3.js, and role-based access control. Implemented responsive design patterns ensuring seamless experience across devices.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
+    image: projectAnalyticsUi,
+    visualAccent: 'teal',
     technologies: ['Angular', 'TypeScript', 'D3.js', 'RxJS', 'Material UI'],
     features: [
       'Real-time data streaming with WebSockets',
@@ -36,8 +44,8 @@ export const projects: Project[] = [
       'Export functionality for reports',
       'Custom dashboard builder',
     ],
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: '/portfolio/angular-dashboard',
+    githubUrl: 'https://github.com/muhammadfandu',
     featured: true,
     featuredOrder: 1,
     date: '2024-01-15',
@@ -52,7 +60,8 @@ export const projects: Project[] = [
       'Created a comprehensive design system with reusable components, ensuring consistency across multiple products.',
     longDescription:
       'Architected and built a complete design system from scratch, including Figma libraries, React components, documentation, and automated testing. Streamlined development and design processes across 5 products.',
-    image: 'https://images.unsplash.com/photo-1561089489-f42486ed1233?w=800&h=600&fit=crop',
+    image: projectDesignSystem,
+    visualAccent: 'slate',
     technologies: ['Figma', 'React', 'Storybook', 'TypeScript'],
     features: [
       'Complete Figma design library',
@@ -62,12 +71,39 @@ export const projects: Project[] = [
       'Token-based theming system',
       'Accessibility compliance (WCAG 2.1)',
     ],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/muhammadfandu',
     featured: true,
     featuredOrder: 2,
     date: '2024-02-20',
     role: 'Design Systems Engineer',
     client: 'Design Studio Pro',
+  },
+  {
+    id: 'portfolio-website',
+    title: 'Portfolio Website Redesign',
+    category: 'web',
+    description:
+      'Modernized portfolio website with crisp Apple-inspired editorial aesthetics, Bento showcases, and responsive craft.',
+    longDescription:
+      'Redesigned and developed a modern personal portfolio website with purposeful typography, clean light and obsidian contrast, and accessible interaction patterns. Engineered with Next.js, TypeScript, and Tailwind CSS.',
+    image: projectWebCraft,
+    visualAccent: 'teal',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Nextra'],
+    features: [
+      'Editorial split hero & Bento showcase grid',
+      'Accessible keyboard and screen-reader support',
+      'Optimized performance and fast page transitions',
+      'Responsive layout from mobile to 1440px desktop',
+      'Integrated technical blog and documentation',
+      'Clean WCAG 2.1 AA color contrast',
+    ],
+    liveUrl: '/',
+    githubUrl: 'https://github.com/muhammadfandu/portfolio',
+    featured: true,
+    featuredOrder: 3,
+    date: '2024-03-28',
+    role: 'Frontend Developer',
+    client: 'Personal Project',
   },
   {
     id: 'react-ecommerce',
@@ -77,7 +113,8 @@ export const projects: Project[] = [
       'Full-stack e-commerce solution with modern React, optimized performance, and exceptional user experience.',
     longDescription:
       'Developed a full-featured e-commerce platform with React, Redux, and Node.js. Implemented advanced search, user reviews, payment integration with Stripe, and admin dashboard. Achieved 99.5% uptime and 40% conversion improvement.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cf827b916ca?w=800&h=600&fit=crop',
+    image: projectEcommerceUi,
+    visualAccent: 'amber',
     technologies: ['React', 'Redux', 'Node.js', 'Stripe', 'PostgreSQL'],
     features: [
       'Complete product catalog with filtering',
@@ -87,8 +124,8 @@ export const projects: Project[] = [
       'Admin dashboard for inventory',
       'Order tracking system',
     ],
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: '/portfolio/react-ecommerce',
+    githubUrl: 'https://github.com/muhammadfandu',
     date: '2023-11-08',
     role: 'Fullstack Developer',
     client: 'ShopTrend Inc.',
@@ -101,7 +138,7 @@ export const projects: Project[] = [
       'Complete brand identity design including logo, color palette, typography, and marketing materials.',
     longDescription:
       'Crafted comprehensive brand identity for a luxury skincare brand, including logo design, color psychology research, typography selection, packaging design, and digital asset creation. Resulted in 150% brand recognition increase.',
-    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop',
+    visualAccent: 'slate',
     technologies: ['Affinity Designer', 'Adobe Illustrator', 'Figma'],
     features: [
       'Logo design and variations',
@@ -111,35 +148,9 @@ export const projects: Project[] = [
       'Brand guidelines documentation',
       'Marketing materials',
     ],
-    githubUrl: '#',
     date: '2023-09-12',
+    role: 'Brand & Visual Designer',
     client: 'Luxury Skin Co.',
-  },
-  {
-    id: 'portfolio-website',
-    title: 'Portfolio Website Redesign',
-    category: 'web',
-    description:
-      'Modernized portfolio website with stunning animations and Apple-like aesthetics for enhanced brand presentation.',
-    longDescription:
-      'Redesigned and developed a modern portfolio website with smooth animations, optimizing performance and accessibility. Implemented advanced animations with Framer Motion and achieved perfect lighthouse scores.',
-    image: 'https://images.unsplash.com/photo-1467232004584-a24162f76113?w=800&h=600&fit=crop',
-    technologies: ['Next.js', 'TypeScript', 'Framer Motion', 'Tailwind CSS'],
-    features: [
-      'Apple-inspired minimalist design',
-      'Smooth animations with Framer Motion',
-      'Optimized performance (95+ Lighthouse score)',
-      'Fully responsive design',
-      'SEO optimized',
-      'Accessible (WCAG 2.1 AA)',
-    ],
-    liveUrl: '/',
-    githubUrl: 'https://github.com/muhammadfandu/portfolio',
-    featured: true,
-    featuredOrder: 3,
-    date: '2024-03-28',
-    role: 'Frontend Developer',
-    client: 'Personal Project',
   },
   {
     id: 'tech-workshop',
@@ -149,7 +160,7 @@ export const projects: Project[] = [
       'Conducted comprehensive web development training for beginners transitioning to advanced techniques.',
     longDescription:
       'Designed and delivered a comprehensive 3-month web development bootcamp covering HTML/CSS fundamentals, JavaScript mastery, React applications, and deployment strategies. 95% of participants landed developer roles within 6 months.',
-    image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=600&fit=crop',
+    visualAccent: 'teal',
     technologies: ['HTML/CSS', 'JavaScript', 'React', 'Node.js'],
     features: [
       'Structured 3-month curriculum',
@@ -160,6 +171,7 @@ export const projects: Project[] = [
       'Ongoing alumni support',
     ],
     date: '2024-01-10',
+    role: 'Lead Instructor',
     client: 'CodeAcademy Institute',
   },
   {
@@ -170,7 +182,7 @@ export const projects: Project[] = [
       'Built a custom Sketch plugin to automate design workflows and improve team productivity.',
     longDescription:
       'Developed a sophisticated Sketch plugin for automating repetitive design tasks, including asset export, layer organization, and style synchronization. Reduced design team manual work by 60% monthly.',
-    image: 'https://images.unsplash.com/photo-1561736778-92e52d9c3e47?w=800&h=600&fit=crop',
+    visualAccent: 'amber',
     technologies: ['JavaScript', 'Sketch API', 'React', 'Node.js'],
     features: [
       'Automated asset export',
@@ -180,8 +192,9 @@ export const projects: Project[] = [
       'Custom UI for plugin settings',
       '60% reduction in manual work',
     ],
-    githubUrl: '#',
+    githubUrl: 'https://github.com/muhammadfandu',
     date: '2023-12-05',
+    role: 'Plugin Engineer',
     client: 'DesignFlow Agency',
   },
   {
@@ -192,7 +205,7 @@ export const projects: Project[] = [
       'Comprehensive career guidance program helping developers navigate their professional journey.',
     longDescription:
       'Created a structured 2-month career consulting program including resume optimization, interview prep, portfolio reviews, salary negotiation, and long-term career roadmap. Helped 50+ developers secure better positions.',
-    image: 'https://images.unsplash.com/photo-1499750310749-276a668914bf?w=800&h=600&fit=crop',
+    visualAccent: 'slate',
     technologies: ['Career Development', 'Technical Interview Prep', 'Portfolio Review'],
     features: [
       'Resume optimization service',
@@ -203,17 +216,18 @@ export const projects: Project[] = [
       '50+ successful placements',
     ],
     date: '2024-02-15',
+    role: 'Career Advisor',
     client: 'Developers Community',
   },
 ];
 
 export const categories = [
   { id: 'all', name: 'All Projects', count: projects.length },
-  { id: 'web', name: 'Web Development', count: projects.filter(p => p.category === 'web').length },
-  { id: 'design', name: 'Graphic Design', count: projects.filter(p => p.category === 'design').length },
-  { id: 'consulting', name: 'Consulting', count: projects.filter(p => p.category === 'consulting').length },
+  { id: 'web', name: 'Web Development', count: projects.filter((p) => p.category === 'web').length },
+  { id: 'design', name: 'Graphic Design', count: projects.filter((p) => p.category === 'design').length },
+  { id: 'consulting', name: 'Consulting', count: projects.filter((p) => p.category === 'consulting').length },
 ];
 
 export const featuredProjects = projects
-  .filter(p => p.featured)
+  .filter((p) => p.featured)
   .sort((a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0));

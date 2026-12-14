@@ -1,14 +1,16 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface AppleButtonProps {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'glass';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'glass' | 'dark-primary' | 'dark-secondary';
   size?: 'sm' | 'md' | 'lg';
   children: React.ReactNode;
   href?: string;
-  onClick?: (e?: any) => void;
+  onClick?: (e?: React.MouseEvent) => void;
   className?: string;
   disabled?: boolean;
   target?: string;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 const AppleButton: React.FC<AppleButtonProps> = ({
@@ -19,46 +21,35 @@ const AppleButton: React.FC<AppleButtonProps> = ({
   onClick,
   className = '',
   disabled = false,
-  target
+  target,
+  type = 'button',
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center rounded-apple font-display transition-all duration-apple focus:outline-none focus:ring-2 focus:ring-primary';
+  const baseClasses =
+    'inline-flex items-center justify-center rounded-apple font-medium whitespace-nowrap shrink-0 transition-all duration-apple ease-apple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
+  // Horizontal padding ~ 2x vertical padding
   const sizeClasses = {
-    sm: 'px-3 py-2 text-sm font-medium gap-2',
-    md: 'px-5 py-3 text-base font-medium gap-2',
-    lg: 'px-8 py-4 text-lg font-semibold gap-3',
+    sm: 'px-4 py-2 text-xs gap-1.5 min-h-[36px]',
+    md: 'px-6 py-3 text-sm gap-2 min-h-[44px]',
+    lg: 'px-7 py-3.5 text-sm font-semibold gap-2 min-h-[48px]',
   };
 
   const variantClasses = {
-    primary: `
-      bg-primary-600 text-white
-      hover:bg-primary-600
-      active:bg-primary-700
-      shadow
-    `,
-    secondary: `
-      bg-surface-light border border-primary-200 text-primary-700
-      hover:bg-primary-50
-      hover:border-primary-300
-      active:bg-primary-100
-      
-    `,
-    tertiary: `
-      text-primary-600 hover:text-primary-700
-      hover:bg-primary-50
-      
-    `,
-    glass: `
-      bg-surface-glass/80 backdrop-blur-md
-      border border-white/20
-      hover:bg-white/20
-      active:bg-white/30
-      text-white
-      ${className.includes('text-') ? '' : 'text-white'}
-    `,
+    primary:
+      'bg-primary text-white hover:bg-primary-hover active:scale-[0.99] shadow-sm',
+    secondary:
+      'bg-white text-ink border border-hairline hover:bg-surface hover:border-neutral-300',
+    tertiary:
+      'text-primary hover:text-primary-hover hover:bg-primary-50/70',
+    glass:
+      'bg-white/10 text-white border border-white/20 backdrop-blur-md hover:bg-white/15',
+    'dark-primary':
+      'bg-primary-500 text-obsidian font-semibold hover:bg-primary-400 active:scale-[0.99]',
+    'dark-secondary':
+      'bg-white/10 text-white border border-white/15 hover:bg-white/15',
   };
 
-  const disabledClasses = disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
+  const disabledClasses = disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer';
 
   const combinedClasses = [
     baseClasses,
@@ -69,25 +60,31 @@ const AppleButton: React.FC<AppleButtonProps> = ({
   ].join(' ');
 
   if (href) {
+    const isExternal = href.startsWith('http') || href.startsWith('mailto:') || target === '_blank';
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          className={combinedClasses}
+          onClick={onClick}
+          aria-disabled={disabled}
+          target={target}
+          rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        >
+          {children}
+        </a>
+      );
+    }
+
     return (
-      <a
-        href={href}
-        className={combinedClasses}
-        onClick={onClick}
-        aria-disabled={disabled}
-        target={target || '_self'}
-      >
+      <Link href={href} className={combinedClasses} onClick={onClick}>
         {children}
-      </a>
+      </Link>
     );
   }
 
   return (
-    <button
-      onClick={onClick}
-      className={combinedClasses}
-      disabled={disabled}
-    >
+    <button type={type} onClick={onClick} className={combinedClasses} disabled={disabled}>
       {children}
     </button>
   );
