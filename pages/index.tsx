@@ -8,6 +8,7 @@ import {
   AppleButton,
   AppleTypography,
 } from '@/components/apple';
+import { ArtworkFallback } from '@/components/apple/AppleCard';
 import Navbar from './layout/navbar';
 import Footer from './layout/footer';
 import { featuredProjects } from '@/data/portfolio';
@@ -180,8 +181,8 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            {featuredProjects.slice(0, 2).map((project) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {featuredProjects.slice(0, 3).map((project) => (
               <div
                 key={project.id}
                 className="group flex flex-col rounded-apple-xl overflow-hidden bg-surface-elevated border border-hairline transition-all duration-apple ease-apple hover:shadow-apple-lg"
@@ -190,14 +191,16 @@ export default function Home() {
                   href={`/portfolio/${project.id}`}
                   className="relative aspect-[16/10] overflow-hidden bg-surface block"
                 >
-                  {project.image && (
+                  {project.image ? (
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-top transition-transform duration-apple-slow ease-apple group-hover:scale-[1.02]"
                     />
+                  ) : (
+                    <ArtworkFallback title={project.title} accent={project.visualAccent} />
                   )}
                 </Link>
                 <div className="p-7 md:p-8 flex flex-col flex-1 justify-between border-t border-hairline">
